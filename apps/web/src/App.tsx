@@ -18,7 +18,7 @@ const protectedElement = (element: React.ReactNode) => (
 );
 const routes = [
   { path: "/login", element: <UserLoginPage /> },
-  { index: true, element: <Navigate to="/user/list" replace />, protected: true },
+  { path:"/", index: true, element: <Navigate to="/user/list" replace />, protected: true },
   { path: "/signup", element: <UserSignupPage /> },
   { path: "/admin/signup", element: <AdminSignupPage /> },
   { path: "/admin/login", element: <AdminLoginPage /> },
