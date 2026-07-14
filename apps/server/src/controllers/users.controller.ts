@@ -16,7 +16,6 @@ export async function userSignup(req: Request, res: Response) {
 
   if (data.user) {
     const { error: userTableError } = await supabase.from("users").insert({
-      id: data.user.id, 
       first_name,
       last_name,
       email,

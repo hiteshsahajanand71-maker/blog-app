@@ -14,7 +14,6 @@ export async function adminSignup(req: Request, res: Response) {
 
   if (data.user) {
     const { error: adminError } = await supabase.from("admins").insert({
-      id: data.user.id,
       name,
       email,
       password,

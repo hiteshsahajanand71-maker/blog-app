@@ -6,10 +6,10 @@ export default function UserLoginPage() {
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-tight">
-            Admin Portal Login
+            User Portal Login
           </h1>
           <p className="text-muted-foreground">
-            Sign in to your administrator account.
+            Sign in to your user account.
           </p>
         </div>
         <UserLoginForm />
