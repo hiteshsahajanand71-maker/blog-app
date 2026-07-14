@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import type { Blog } from "@/types/blog";
 
 export default function BlogsList({ blogs }: { blogs: Blog[] }) {
   return (

@@ -24,54 +24,73 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
-function qs(params: Record<string, string | number | undefined>): string {
-  const p = Object.entries(params)
-    .filter(([, v]) => v !== undefined && v !== "")
-    .map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`)
-    .join("&");
-  return p ? `?${p}` : "";
-}
-
 export interface LoginResult {
-  user: { id: string; email: string } | null;
-  admin: Admin | null;
-  authenticated: boolean;
-  message?: string;
+  token: string;
+  user: any;
+}
+export interface AdminLoginResult {
+  token: string;
+  admin: any;
 }
 
-export interface DashboardStats {
-  totalMembers: number;
-  activeMembers: number;
-  expiredMembers: number;
-  expiringThisWeek: number;
-  totalRevenue: number;
-  monthlyRevenue: number;
-  totalEnquiries: number;
-  pendingFollowups: number;
-  revenueChart: { month: string; revenue: number }[];
-  memberStatusChart: { name: string; value: number; color: string }[];
+export interface UserSignupData {
+  first_name: string;
+  last_name: string;
+  email: string;
+  password: string;
+}
+
+export interface AdminSignupData {
+  name: string;
+  email: string;
+  password: string;
 }
 
 export const api = {
-  // Auth
-  login: (email: string, password: string) =>
-    request<LoginResult>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  userLogin: (email: string, password: string) =>
+    request<LoginResult>("/users/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
 
-  signup: (data: FormData) =>
-    request<LoginResult>("/auth/signup", { method: "POST", body: data }),
-  signout: () => request<{ message: string }>("/auth/signout", { method: "POST" }),
-  me: () => request<LoginResult>("/auth/me"),
+  userSignup: (data: UserSignupData) =>
+    request<LoginResult>("/users/signup", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
 
-  // Members
-  getMembers: (admin_id: string) => request<(Member & { member_packages?: { status: string; end_date: string; package_name: string }[] })[]>(`/members${qs({ admin_id })}`),
-  getActiveMembers: (admin_id: string) => request<{ id: string; name: string; phone: string }[]>(`/members/active${qs({ admin_id })}`),
-  createMember: (data: Partial<Member> & { admin_id: string }) =>
-    request<Member>("/members", { method: "POST", body: JSON.stringify(data) }),
-  updateMember: (id: string, data: Partial<Member>) =>
-    request<Member>(`/members/${id}`, { method: "PUT", body: JSON.stringify(data) }),
-  deleteMember: (id: string) => request<void>(`/members/${id}`, { method: "DELETE" }),
+  userSignout: () =>
+    request<{ message: string }>("/users/signout", {
+      method: "POST",
+    }),
 
-  getBlogs: () => request<any[]>('/blogs/list'),
+  getBlogs: () =>
+    request<any[]>("/users/list"),
+
+  adminLogin: (email: string, password: string) =>
+    request<AdminLoginResult>("/admins/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
+
+  adminSignup: (data: AdminSignupData) =>
+    request<AdminLoginResult>("/admins/signup", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
+  adminSignout: () =>
+    request<{ message: string }>("/admins/signout", {
+      method: "POST",
+    }),
+  createBlog: (data: Omit<Blog, "id" | "created_at" | "created_by">) =>
+    request<{ message: string }>("/admins/blogs/create", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+    createUser: (data: Omit<User, "id" | "created_at">) =>
+    request<{ message: string }>("/admins/users/create", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
 };
-
-

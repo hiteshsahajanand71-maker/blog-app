@@ -3,15 +3,15 @@ import type { Request, Response } from "express";
 import { supabase } from "../supabase";
 
 type CreateBlogBody = {
-  id: string
+  id: string;
   name?: string;
   description?: string;
   created_by?: string;
-  contents?: unknown;
+  content?: unknown;
 };
 
 export async function createBlog(req: Request, res: Response) {
-  const { name, description, created_by, contents } = req.body as CreateBlogBody;
+  const { name, description, created_by, content } = req.body as CreateBlogBody;
 
   if (!name || typeof name !== "string" || !name.trim()) {
     return res.status(400).json({ message: "'name' is required and must be a non-empty string" });
@@ -21,14 +21,16 @@ export async function createBlog(req: Request, res: Response) {
     return res.status(400).json({ message: "'created_by' is required and must be a non-empty string" });
   }
 
-  if (contents === undefined || contents === null) {
-    return res.status(400).json({ message: "'contents' is required" });
+  if (content === undefined || content === null) {
+    return res.status(400).json({ message: "'content' is required" });
   }
 
   try {
+
     const { data, error } = await supabase
       .from("blogs")
-      .insert({ name, description, created_by, contents })
+      .insert({ name, description, created_by, content })
+
       .select();
 
     if (error) {
@@ -47,21 +49,23 @@ export async function createBlog(req: Request, res: Response) {
 }
 
 export async function updateBlog(req: Request, res: Response) {
-  const { name, description, contents } = req.body as CreateBlogBody;
+  const { name, description, content } = req.body as CreateBlogBody;
 
   if (!name || typeof name !== "string" || !name.trim()) {
     return res.status(400).json({ message: "'name' is required and must be a non-empty string" });
   }
 
-  if (contents === undefined || contents === null) {
-    return res.status(400).json({ message: "'contents' is required" });
+  if (content === undefined || content === null) {
+    return res.status(400).json({ message: "'content' is required" });
   }
+
 
   try {
     const { data, error } = await supabase
       .from("blogs")
-      .update({ name, description, contents })
+      .update({ name, description, content })
       .select();
+
 
     if (error) {
       return res.status(400).json({ message: "Failed to update blog", details: error.message });

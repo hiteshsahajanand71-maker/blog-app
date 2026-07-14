@@ -1,4 +1,3 @@
-
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -23,32 +22,23 @@ import {
 import { Input } from "@/components/ui/input"
 
 const formSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Name must be at least 2 characters.")
-    .max(50, "Name must be at most 50 characters."),
-
-  email: z
-    .string()
-    .email("Please enter a valid email address."),
-
+  email: z.string().email("Please enter a valid email address."),
   password: z
     .string()
     .min(8, "Password must be at least 8 characters."),
 })
 
-export function SignupForm() {
+export function LoginForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
       email: "",
       password: "",
     },
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("Admin Sign Up Details", {
+    toast("Admin Login Details", {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(data, null, 2)}</code>
@@ -67,38 +57,15 @@ export function SignupForm() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Admin SignUp</CardTitle>
+        <CardTitle>Admin Login</CardTitle>
         <CardDescription>
-          Enter your details to continue.
+          Sign in to access your administrator account.
         </CardDescription>
       </CardHeader>
 
       <CardContent>
         <form id="login-form" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
-            {/* Name */}
-            <Controller
-              name="name"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="name">Name</FieldLabel>
-
-                  <Input
-                    {...field}
-                    id="name"
-                    placeholder="John Doe"
-                    autoComplete="name"
-                    aria-invalid={fieldState.invalid}
-                  />
-
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-
             {/* Email */}
             <Controller
               name="email"
@@ -130,13 +97,14 @@ export function SignupForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <div className="mb-2 flex items-center justify-between">
-                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                    <FieldLabel htmlFor="password">
+                      Password
+                    </FieldLabel>
 
                     <button
                       type="button"
                       className="text-sm text-primary hover:underline"
                       onClick={() => {
-                        // Navigate to forgot password page
                         console.log("Forgot Password")
                       }}
                     >

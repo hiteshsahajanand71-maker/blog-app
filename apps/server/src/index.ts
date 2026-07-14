@@ -2,6 +2,7 @@ import express from 'express';
 import {  Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import cookieParser from "cookie-parser";
 import dotenv from 'dotenv';
 
 import adminRoutes from './routes/admins.route';
@@ -17,30 +18,16 @@ const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
 
-const allowedOrigins = [
-  'http://localhost:3000',
-];
-
-const corsOptions = {
-  origin: (origin: any, callback: any) => {
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Blocked by CORS policy'));
-    }
-  },
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  credentials: true, 
-  optionsSuccessStatus: 200
-};
-
-app.use(cors(corsOptions));
-
-app.use(express.json({ limit: '10kb' })); // Parse JSON bodies (with size protection)
-app.use(express.urlencoded({ extended: true, limit: '10kb' })); // Parse URL-encoded bodies
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+    optionsSuccessStatus: 200,
+  })
+);
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
+app.use(cookieParser());
 
 // All the Routes will be prefixed with /api
 app.use('/api/admins', adminRoutes);

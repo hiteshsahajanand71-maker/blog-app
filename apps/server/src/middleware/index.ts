@@ -14,7 +14,8 @@ export const userMiddleware = async (
   res: Response,
   next: NextFunction
 ) => {
-  const token = req.cookies.token;
+  const token = req.cookies.sessionToken;
+
 
   if (!token) {
     return res.status(401).json({ message: "Not authorized, no token" });
@@ -51,7 +52,8 @@ export const adminMiddleware = async (
   res: Response,
   next: NextFunction
 ) => {
-  const token = req.cookies.token;
+  const token = req.cookies.sessionToken;
+
 
   if (!token) {
     return res.status(401).json({ message: "Not authorized, no token" });

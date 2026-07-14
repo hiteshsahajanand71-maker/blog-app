@@ -4,21 +4,23 @@ type Admin = {
     email: string;
     name: string;
 }
-type Member = {
-    id: string;
-    created_by: string;
-    email: string;
-    first_name: string;
-    last_name: string;
+
+type User = {
+  id: number
+  created_at: string
+  first_name: string | null
+  last_name: string | null
+  email: string
 }
 
 type Blog = {
-    id: string;
-    created_at: string;
-    email: string;
-    name: string;
+  id: number
+  created_at: string
+  name: string | null
+  description: string | null
+  created_by: number | null
+  content: string | null
 }
-
 
 interface AuthUser {
   id: string;
@@ -30,7 +32,9 @@ interface AuthContextType {
   admin: Admin | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (data: FormData) => Promise<{ error: Error | null; authenticated: boolean }>;
+  signUp: (data: UserSignupData) => any;
+  adminSignIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  adminSignUp: (data: AdminSignupData) => any;
   signOut: () => Promise<void>;
-  refreshAdmin: () => Promise<void>;
+  adminSignOut: () => Promise<void>;
 }
